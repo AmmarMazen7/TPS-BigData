@@ -1,62 +1,73 @@
-# TP3 - La Collecte de Données avec le Bus Kafka
+# TP3 - Data Collection with Apache Kafka
 
-## Structure du projet
+This project implements a complete data pipeline using **Apache Kafka** as a message broker and **Apache Spark Streaming** for real-time processing.
+
+## 📁 Project Structure
 
 ```
-tp3/
-├── docker-compose.yml              # Orchestration de tous les services
-├── Dockerfile                      # Image du runner TP3
-├── run_tp3.sh                      # Script principal (toutes les étapes du TP)
-├── output.txt                      # Fichier de sortie (généré automatiquement)
-├── kafka-java-app/
-│   ├── SimpleProducer.java         # Producteur Kafka en Java
-│   └── SimpleConsumer.java         # Consommateur Kafka en Java
-└── spark-kafka-app/
-    ├── pom.xml                     # Dépendances Maven
+TP3/
+├── docker-compose.yml              # Orchestration for all services
+├── Dockerfile                      # TP3 Runner image (contains Spark & Java)
+├── run_tp3.sh                      # Main automation script
+├── kafka-java-app/                 # Native Kafka Java applications
+│   ├── SimpleProducer.java         # Kafka Producer in Java
+│   └── SimpleConsumer.java         # Kafka Consumer in Java
+└── spark-kafka-app/                # Spark + Kafka Integration
+    ├── pom.xml                     # Maven dependencies
     └── src/main/java/spark/kafka/
-        └── SparkKafkaWordCount.java # Application Spark Streaming + Kafka
+        └── SparkKafkaWordCount.java # Spark Streaming WordCount from Kafka
 ```
 
-## Services Docker
+---
 
-| Service         | Rôle                                     | Port     |
-|----------------|------------------------------------------|----------|
-| `zookeeper`    | Coordination Kafka                        | 2181     |
-| `kafka`        | Broker principal (broker.id=0)            | 9092     |
-| `kafka-broker-1` | Broker secondaire (broker.id=1)         | 9093     |
-| `kafka-broker-2` | Broker tertiaire (broker.id=2)          | 9094     |
-| `spark`        | Spark Master                              | 8080     |
-| `tp3-runner`   | Exécution automatisée de toutes les étapes | -       |
+## 🏗 Docker Services
 
-## Lancer le TP
+The environment uses a multi-broker setup for Kafka:
 
-```bash
-# 1. Construire et démarrer tous les services
-docker compose up --build
+| Service | Role | Port |
+|---------|------|------|
+| `zookeeper` | Kafka coordination | 2181 |
+| `kafka` | Primary Broker (ID 0) | 9092 |
+| `kafka-broker-1` | Secondary Broker (ID 1) | 9093 |
+| `kafka-broker-2` | Tertiary Broker (ID 2) | 9094 |
+| `spark` | Spark Master | 8080 |
+| `tp3-runner` | Automation script execution | - |
 
-# 2. Suivre les logs en temps réel
-docker compose logs -f tp3-runner
+---
 
-# 3. Consulter le fichier de sortie
-cat output.txt
-```
+## 🚀 How to Run
 
-## Étapes exécutées automatiquement
+1. **Build and start all services**:
+   ```bash
+   docker compose up --build
+   ```
 
-1. **Attente de Kafka** — Vérification que Kafka et Zookeeper sont prêts
-2. **Setup multi-broker** — Vérification des 3 brokers
-3. **Création du topic** `Hello-Kafka` avec `kafka-topics.sh`
-4. **Producteur/Consommateur console** — Envoi et lecture de messages texte
-5. **SimpleProducer.java** — Compilation et envoi de 10 messages numériques
-6. **SimpleConsumer.java** — Compilation et lecture des messages avec offset/key/value
-7. **Build Maven** — `mvn clean compile assembly:single` pour le projet Spark
-8. **Envoi de texte** — Messages pour le WordCount dans un topic dédié
-9. **SparkKafkaWordCount** — `spark-submit` pour le WordCount en streaming
+2. **Follow execution progress**:
+   ```bash
+   docker compose logs -f tp3-runner
+   ```
 
-Toutes les sorties sont enregistrées dans **`output.txt`**.
+3. **Check output**:
+   All execution results are captured in `TP3/output.txt`.
 
-## Nettoyer l'environnement
+---
 
+## ⚙ Automated Steps
+
+The `tp3-runner` service automatically performs the following:
+1. **Health Checks**: Waits for Kafka and Zookeeper to be ready.
+2. **Multi-broker Verification**: Ensures all 3 brokers are active.
+3. **Topic Management**: Creates the `Hello-Kafka` topic.
+4. **Console Demo**: Tests connectivity with `kafka-console-producer`.
+5. **Java Native API**: Compiles and runs `SimpleProducer` and `SimpleConsumer`.
+6. **Spark Integration**: Builds the Maven project and submits a `SparkKafkaWordCount` job.
+7. **Streaming Test**: Sends sample data to Kafka and processes it via Spark.
+
+---
+
+## 🧹 Cleanup
+
+To stop and remove all containers and volumes:
 ```bash
 docker compose down -v
 ```

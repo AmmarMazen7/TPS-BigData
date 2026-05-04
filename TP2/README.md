@@ -9,7 +9,7 @@ All command outputs are automatically saved to **`output.txt`**.
 ## Project Structure
 
 ```
-tp2-spark/
+TP2/
 ├── Dockerfile                          # Single-node Hadoop + Spark container
 ├── docker-compose.yml                  # Easy build & run
 ├── run_tp2.sh                          # Main script (runs all TP2 steps)
