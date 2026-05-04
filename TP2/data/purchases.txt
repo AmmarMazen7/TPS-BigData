@@ -1,0 +1,13 @@
+Hello Spark Wordcount
+Hello Hadoop Also
+Lorem ipsum dolor sit amet
+Spark is fast and powerful
+Hadoop runs MapReduce jobs
+Spark Streaming processes data in real time
+Hello world from Spark
+Batch processing with Spark is easy
+Streaming data with Spark Structured Streaming
+Apache Spark Apache Hadoop Apache Kafka
+Big Data processing pipeline
+Real time analytics with Spark
+Hello Big Data Hello Spark Hello Hadoop

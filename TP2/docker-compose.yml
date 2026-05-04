@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  spark-tp2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spark-tp2
+    hostname: localhost
+    # Expose Hadoop/Spark Web UIs (optional but useful)
+    ports:
+      - "9870:9870"   # HDFS NameNode UI
+      - "8088:8088"   # YARN ResourceManager UI
+      - "4040:4040"   # Spark Application UI
+    volumes:
+      # Mount output.txt so you can read it from your host machine
+      - ./output:/root/output_host
+    # Override entrypoint to also copy output.txt to mounted volume when done
+    entrypoint: >
+      /bin/bash -c "
+        /root/run_tp2.sh &&
+        cp /root/output.txt /root/output_host/output.txt &&
+        echo 'output.txt copied to ./output/output.txt on your host machine'
+      "
