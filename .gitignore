@@ -1,0 +1,16 @@
+# Logs and outputs
+TP2/output/output.txt
+TP2/output/*.txt
+*.log
+
+# Build artifacts
+**/target/
+**/bin/
+**/*.class
+**/*.jar
+
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
